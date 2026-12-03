@@ -5,8 +5,8 @@ set -euo pipefail
 umask 077
 
 HOST="${PVE_HOST:-}"
-ARCHIVE_URL='https://github.com/decimalcalcu/XDrepo-w748mmbkMC/releases/download/maintenance-cn-v12.2.1/pve-cn-maintenance-base-12.2.1.tar.gz'
-ARCHIVE_SHA256='3e7f11fbf4a9c607dc9ae746ac2fdd534412d6543ca583b51821fba4b4f3df08'
+ARCHIVE_URL='https://github.com/decimalcalcu/XDrepo-w748mmbkMC/releases/download/maintenance-cn-v12.3.1/pve-cn-maintenance-base-12.3.1.tar.gz'
+ARCHIVE_SHA256='5189268494f7029fa86d7c11846b63826e2bfc1e10ec6946c863ac49001fd0dd'
 
 [[ "$(id -u)" = 0 && "$(uname -s)" = Linux && "$(uname -m)" = x86_64 ]] || {
     echo '需要 Linux x86_64 root。' >&2; exit 2;
