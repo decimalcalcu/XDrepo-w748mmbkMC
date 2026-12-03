@@ -5,8 +5,8 @@ set -euo pipefail
 umask 077
 
 HOST="${PVE_HOST:-}"
-ARCHIVE_URL='https://github.com/decimalcalcu/XDrepo-w748mmbkMC/releases/download/maintenance-cn-v11.6.1/pve-cn-maintenance-base-11.6.1.tar.gz'
-ARCHIVE_SHA256='49b5e4fe4a158a9748939d6a626eb636c0ee93d5b2ebb135779cef206a5627ec'
+ARCHIVE_URL='https://github.com/decimalcalcu/XDrepo-w748mmbkMC/releases/download/maintenance-cn-v12.2.1/pve-cn-maintenance-base-12.2.1.tar.gz'
+ARCHIVE_SHA256='3e7f11fbf4a9c607dc9ae746ac2fdd534412d6543ca583b51821fba4b4f3df08'
 
 [[ "$(id -u)" = 0 && "$(uname -s)" = Linux && "$(uname -m)" = x86_64 ]] || {
     echo '需要 Linux x86_64 root。' >&2; exit 2;
@@ -35,7 +35,7 @@ trap 'rm -rf -- "$work"' EXIT
 mkdir "$work/bundle"
 cat > "$work/trusted-installer-key.pem" <<'PVE_TRUSTED_PUBLIC_KEY'
 -----BEGIN PUBLIC KEY-----
-MCowBQYDK2VwAyEA8bbaK9vrHJRRFZFcLlzmkDFmfFY9QcpqISYORflanD8=
+MCowBQYDK2VwAyEAhGB8s/Dix9DVp0Lir4vo0ts4n2jwnYWA0uNzaIvp+hA=
 -----END PUBLIC KEY-----
 PVE_TRUSTED_PUBLIC_KEY
 curl --fail --location --proto '=https' --proto-redir '=https' --tlsv1.2 \
