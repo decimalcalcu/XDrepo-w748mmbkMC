@@ -6,7 +6,7 @@ umask 077
 
 HOST="${PVE_HOST:-}"
 ARCHIVE_URL='https://github.com/decimalcalcu/XDrepo-w748mmbkMC/releases/download/maintenance-cn-v12.3.1/pve-cn-maintenance-base-12.3.1.tar.gz'
-ARCHIVE_SHA256='5189268494f7029fa86d7c11846b63826e2bfc1e10ec6946c863ac49001fd0dd'
+ARCHIVE_SHA256='adb560ab7bf36b69ceba97c66e00c6c74aa8ac67e4d1f2042a28971ee52a1a2f'
 
 [[ "$(id -u)" = 0 && "$(uname -s)" = Linux && "$(uname -m)" = x86_64 ]] || {
     echo '需要 Linux x86_64 root。' >&2; exit 2;
