@@ -4,7 +4,7 @@ set -euo pipefail
 umask 077
 
 HOST="${PVE_HOST:-}"
-ARCHIVE_URL='https://github.com/decimalcalcu/XDrepo-w748mmbkMC/releases/download/maintenance-us-v12.4.1/PVE-US-%E5%88%9D%E5%A7%8B%E5%8C%96-12.4.1.tar.gz'
+ARCHIVE_URL='https://github.com/decimalcalcu/XDrepo-w748mmbkMC/releases/download/maintenance-us-v12.4.1/PVE-US-12.4.1.tar'
 ARCHIVE_SHA256='aa9f0918df5637871a55619bbfd285ccc28144ce485bd99384661a8bc10877b2'
 
 [[ "$(id -u)" = 0 && "$(uname -s)" = Linux && "$(uname -m)" = x86_64 ]] || {
