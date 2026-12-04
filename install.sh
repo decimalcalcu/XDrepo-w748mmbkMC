@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
-# 发布工具会填入固定 tag、归档 SHA256 和独立 Ed25519 公钥。
-# 初始信任来自用户事先核对的本脚本及其 SHA256；不建议 curl | bash。
+
 set -euo pipefail
 umask 077
 
 HOST="${PVE_HOST:-}"
-ARCHIVE_URL='https://github.com/decimalcalcu/XDrepo-w748mmbkMC/releases/download/maintenance-native-v10.27.3/pve-maintenance-base-10.27.3.tar.gz'
-ARCHIVE_SHA256='f57beaabbbbbf0029d1bba4a3c3e70de04ee493c6880604ce54b41000accd613'
+ARCHIVE_URL='https://github.com/decimalcalcu/XDrepo-w748mmbkMC/releases/download/maintenance-us-v12.4.1/PVE-US-%E5%88%9D%E5%A7%8B%E5%8C%96-12.4.1.tar.gz'
+ARCHIVE_SHA256='aa9f0918df5637871a55619bbfd285ccc28144ce485bd99384661a8bc10877b2'
 
 [[ "$(id -u)" = 0 && "$(uname -s)" = Linux && "$(uname -m)" = x86_64 ]] || {
     echo '需要 Linux x86_64 root。' >&2; exit 2;
@@ -35,13 +34,13 @@ trap 'rm -rf -- "$work"' EXIT
 mkdir "$work/bundle"
 cat > "$work/trusted-installer-key.pem" <<'PVE_TRUSTED_PUBLIC_KEY'
 -----BEGIN PUBLIC KEY-----
-MCowBQYDK2VwAyEAA/yjw8pgkHk2xwGMyv4BMtsMZ2D3+BM5m7+zJ2fGx2M=
+MCowBQYDK2VwAyEAHfD0HxeKx+26pxLsHl/RNXb06VKCpOQf5Z3hOlWFfTE=
 -----END PUBLIC KEY-----
 PVE_TRUSTED_PUBLIC_KEY
 curl --fail --location --proto '=https' --proto-redir '=https' --tlsv1.2 \
     "$ARCHIVE_URL" --output "$work/base.tar.gz"
 printf '%s  %s\n' "$ARCHIVE_SHA256" "$work/base.tar.gz" | sha256sum --check --status
-# SHA 来自可信安装器，而不是下载归档内的声明；只有核对后才解包/执行。
+
 tar -xzf "$work/base.tar.gz" -C "$work/bundle" --no-same-owner --no-same-permissions
 chmod 0755 "$work/bundle/base/python/bin/python3.12"
 unset PYTHONPATH PYTHONHOME
